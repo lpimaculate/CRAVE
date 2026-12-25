@@ -1,41 +1,100 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f4ed">
-<title>CRAVE — Good food, good mood.</title><link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ed"><meta name="description" content="Discover your next favourite meal with CRAVE. Browse the menu, build your bag and place a demo order.">
+<title>CRAVE — Good food, good mood.</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header class="header">
- <a class="logo" href="#" aria-label="CRAVE home"><img src="assets/crave-logo.svg" alt="CRAVE"></a>
- <nav><button class="nav-link active" data-view="discover">Discover</button><button class="nav-link" data-view="orders">My orders</button></nav>
- <div class="header-actions"><button class="location" id="location-btn">⌖ <span id="location-text">Deliver to <b>your location</b></span></button><button class="cart-button" id="cart-open">Bag <span id="cart-count">0</span></button><button class="user-button" id="account-open">●</button></div>
+ <a class="logo" href="#discover" aria-label="CRAVE home"><img src="assets/crave-logo.svg" alt="CRAVE"></a>
+ <nav class="main-nav" aria-label="Main navigation">
+  <button class="nav-link active" data-view="discover" aria-current="page">Discover</button>
+  <button class="nav-link" data-view="orders">My orders</button>
+  <button class="nav-link" data-view="saved">Saved</button>
+ </nav>
+ <div class="header-actions">
+  <button class="icon-button help-trigger" id="guide-open" aria-label="Open app guide" title="App guide">?</button>
+  <button class="cart-button" id="cart-open" aria-label="Open bag">Bag <span id="cart-count">0</span></button>
+  <button class="user-button" id="account-open" aria-label="Profile and settings">●</button>
+ </div>
 </header>
-<main>
-<section class="view active" id="discover-view">
+
+<main id="main-content">
+<section class="view active" id="discover-view" aria-labelledby="hero-title">
  <section class="hero">
-  <div class="hero-copy"><span class="eyebrow"><i></i> GOOD FOOD, GOOD MOOD.</span><h1>Big flavour.<br><em>Zero effort.</em></h1><p>Find your next favourite meal. Fresh picks from kitchens around you, delivered to your door.</p>
-  <div class="hero-search"><span>⌕</span><input id="search-input" placeholder="Search dishes, restaurants..." aria-label="Search food"><button id="search-btn">Find food ↗</button></div>
-  <div class="hero-meta"><span>✳ FRESHLY MADE</span><span>↗ QUICK DELIVERY</span><span>♡ GOOD VIBES ONLY</span></div></div>
-  <div class="hero-visual"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1100&auto=format&fit=crop&q=85" alt="Juicy gourmet burger and fries"><div class="floating-tag"><span>THE CRAVE PICK</span><b>Classic smash<br>burger</b><small>₦ 8,500</small></div><div class="hero-sticker">YUM!<br>✳</div></div>
+  <div class="hero-copy">
+   <span class="eyebrow"><i></i> GOOD FOOD, GOOD MOOD.</span>
+   <h1 id="hero-title">Big flavour.<br><em>Zero effort.</em></h1>
+   <p>Find your next favourite meal. Fresh picks from kitchens around you, delivered to your door.</p>
+   <form class="hero-search" id="search-form" role="search"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search dishes..." aria-label="Search dishes"><button type="submit">Find food ↗</button></form>
+   <div class="hero-meta"><span>✳ FRESHLY MADE</span><span>↗ QUICK DELIVERY</span><span>♡ GOOD VIBES ONLY</span></div>
+  </div>
+  <div class="hero-visual">
+   <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1100&auto=format&fit=crop&q=85" alt="Gourmet double cheeseburger" onerror="this.hidden=true">
+   <div class="floating-tag"><span>THE CRAVE PICK</span><b>Classic smash<br>burger</b><small>₦8,500</small></div>
+   <div class="hero-sticker" aria-hidden="true">YUM! ✳</div>
+  </div>
  </section>
- <section class="categories-section"><div class="section-top"><div><span class="eyebrow">FOLLOW YOUR APPETITE</span><h2>What are you <em>feeling?</em></h2></div><span class="section-note">PICK A CRAVING ↘</span></div><div class="categories" id="categories">
- <button class="category active" data-category="All"><span>✳</span>Everything</button><button class="category" data-category="Burgers"><span>🍔</span>Burgers</button><button class="category" data-category="Pizza"><span>🍕</span>Pizza</button><button class="category" data-category="Rice"><span>🍚</span>Rice bowls</button><button class="category" data-category="Chicken"><span>🍗</span>Chicken</button><button class="category" data-category="Drinks"><span>🥤</span>Drinks</button><button class="category" data-category="Desserts"><span>🍰</span>Desserts</button></div></section>
- <section class="menu-section"><div class="section-top"><div><span class="eyebrow">THE GOOD STUFF</span><h2>Popular <em>right now.</em></h2></div><span class="section-note" id="result-count">06 MENU ITEMS</span></div><div class="food-grid" id="food-grid"><article class="food-card"><div class="food-image"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&auto=format&fit=crop&q=85" alt="The Smash Classic" loading="lazy"><span class="food-tag">BESTSELLER</span><button class="add-food" data-add="1" aria-label="Add The Smash Classic">+</button></div><div class="food-info"><div class="food-title-line"><h3>The Smash Classic</h3><span class="food-price">₦8,500</span></div><p>Double smash patty, cheddar, pickles and house sauce.</p><div class="food-meta"><span>★ <b>4.9</b></span><span>◷ 20–30 min</span></div></div></article><article class="food-card"><div class="food-image"><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=800&auto=format&fit=crop&q=85" alt="Pepperoni Party" loading="lazy"><span class="food-tag">CROWD FAVOURITE</span><button class="add-food" data-add="2" aria-label="Add Pepperoni Party">+</button></div><div class="food-info"><div class="food-title-line"><h3>Pepperoni Party</h3><span class="food-price">₦12,500</span></div><p>Stone-baked crust, mozzarella and smoky pepperoni.</p><div class="food-meta"><span>★ <b>4.8</b></span><span>◷ 25–35 min</span></div></div></article><article class="food-card"><div class="food-image"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=800&auto=format&fit=crop&q=85" alt="Jollof & Grilled Chicken" loading="lazy"><span class="food-tag">LOCAL FAVOURITE</span><button class="add-food" data-add="3" aria-label="Add Jollof & Grilled Chicken">+</button></div><div class="food-info"><div class="food-title-line"><h3>Jollof & Grilled Chicken</h3><span class="food-price">₦7,800</span></div><p>Smoky party jollof, spicy grilled chicken and plantain.</p><div class="food-meta"><span>★ <b>4.9</b></span><span>◷ 25–35 min</span></div></div></article><article class="food-card"><div class="food-image"><img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=800&auto=format&fit=crop&q=85" alt="Crispy Chicken Box" loading="lazy"><span class="food-tag">CRUNCH TIME</span><button class="add-food" data-add="4" aria-label="Add Crispy Chicken Box">+</button></div><div class="food-info"><div class="food-title-line"><h3>Crispy Chicken Box</h3><span class="food-price">₦9,200</span></div><p>Crunchy chicken tenders, golden fries and dip.</p><div class="food-meta"><span>★ <b>4.7</b></span><span>◷ 20–30 min</span></div></div></article><article class="food-card"><div class="food-image"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800&auto=format&fit=crop&q=85" alt="Strawberry Milkshake" loading="lazy"><span class="food-tag">SWEET SIP</span><button class="add-food" data-add="5" aria-label="Add Strawberry Milkshake">+</button></div><div class="food-info"><div class="food-title-line"><h3>Strawberry Milkshake</h3><span class="food-price">₦4,200</span></div><p>Creamy vanilla blend with fresh strawberry.</p><div class="food-meta"><span>★ <b>4.8</b></span><span>◷ 10–15 min</span></div></div></article><article class="food-card"><div class="food-image"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&auto=format&fit=crop&q=85" alt="Chocolate Fudge Cake" loading="lazy"><span class="food-tag">SWEET TOOTH</span><button class="add-food" data-add="6" aria-label="Add Chocolate Fudge Cake">+</button></div><div class="food-info"><div class="food-title-line"><h3>Chocolate Fudge Cake</h3><span class="food-price">₦5,500</span></div><p>Rich chocolate layers with silky fudge frosting.</p><div class="food-meta"><span>★ <b>4.9</b></span><span>◷ 15–20 min</span></div></div></article></div></section>
- <section class="promo"><div><span class="eyebrow">A LITTLE SOMETHING FOR YOU</span><h2>Your first bite<br>is <em>on us.</em></h2><p>Use code <b>FIRSTCRAVE</b> for a demo 10% welcome discount.</p></div><div class="promo-art">10<span>%</span><small>OFF<br>YOUR FIRST ORDER</small></div></section>
+
+ <section class="categories-section" aria-labelledby="category-title">
+  <div class="section-top"><div><span class="eyebrow">FOLLOW YOUR APPETITE</span><h2 id="category-title">What are you <em>feeling?</em></h2></div><span class="section-note">PICK A CRAVING ↘</span></div>
+  <div class="categories" id="categories" aria-label="Food categories">
+   <button class="category active" data-category="All" aria-pressed="true"><span>✳</span>Everything</button>
+   <button class="category" data-category="Burgers" aria-pressed="false"><span>🍔</span>Burgers</button>
+   <button class="category" data-category="Pizza" aria-pressed="false"><span>🍕</span>Pizza</button>
+   <button class="category" data-category="Rice" aria-pressed="false"><span>🍚</span>Rice bowls</button>
+   <button class="category" data-category="Chicken" aria-pressed="false"><span>🍗</span>Chicken</button>
+   <button class="category" data-category="Drinks" aria-pressed="false"><span>🥤</span>Drinks</button>
+   <button class="category" data-category="Desserts" aria-pressed="false"><span>🍰</span>Desserts</button>
+  </div>
+ </section>
+
+ <section class="menu-section" id="menu" aria-labelledby="menu-title">
+  <div class="section-top"><div><span class="eyebrow">THE GOOD STUFF</span><h2 id="menu-title">Popular <em>right now.</em></h2></div><div class="menu-tools"><label class="sort-label" for="sort-select">Sort</label><select id="sort-select" aria-label="Sort menu"><option value="popular">Popular</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name A–Z</option></select><span class="section-note" id="result-count" aria-live="polite">12 MENU ITEMS</span></div></div>
+  <div class="food-grid" id="food-grid" aria-live="polite"></div>
+ </section>
+ <section class="promo"><div><span class="eyebrow">A LITTLE SOMETHING FOR YOU</span><h2>Your first bite<br>is <em>on us.</em></h2><p>Use code <b>FIRSTCRAVE</b> for a demo 10% welcome discount.</p></div><div class="promo-art" aria-label="10 percent demo discount">10<span>%</span><small>YOUR FIRST ORDER</small></div></section>
 </section>
-<section class="view" id="orders-view"><div class="page-heading"><span class="eyebrow">THE RECEIPT BOOK / 02</span><h1>Your <em>orders.</em></h1><p>All your good decisions, in one place.</p></div><div id="orders-list" class="orders-list"></div></section>
-<footer><a class="logo" href="#" aria-label="CRAVE home"><img src="assets/crave-logo.svg" alt="CRAVE"></a><span>GOOD FOOD. GOOD MOOD. ALWAYS.</span><span>© CRAVE 2026</span></footer>
+
+<section class="view" id="orders-view" aria-labelledby="orders-title"><div class="page-heading"><span class="eyebrow">THE RECEIPT BOOK / 02</span><h1 id="orders-title">Your <em>orders.</em></h1><p>Track your demo orders and revisit your favourites.</p></div><div id="orders-list" class="orders-list"></div></section>
+<section class="view" id="saved-view" aria-labelledby="saved-title"><div class="page-heading"><span class="eyebrow">KEEP THE GOOD ONES CLOSE</span><h1 id="saved-title">Your <em>saved.</em></h1><p>Dishes you have bookmarked for later.</p></div><div id="saved-list" class="food-grid"></div></section>
+
+<section class="view" id="guide-view" aria-labelledby="guide-title"><div class="page-heading"><span class="eyebrow">A QUICK WALKTHROUGH</span><h1 id="guide-title">How CRAVE <em>works.</em></h1><p>Everything you need to explore this food-ordering demo.</p></div>
+ <div class="guide-grid">
+  <article class="guide-card"><b>01 / Discover</b><h3>Find your craving</h3><p>Browse the menu, choose a category, search by dish, and sort by price or name.</p></article>
+  <article class="guide-card"><b>02 / Choose</b><h3>Build your bag</h3><p>Open a dish for details, save it for later, or add it to your bag. Change quantities in the bag.</p></article>
+  <article class="guide-card"><b>03 / Checkout</b><h3>Place a demo order</h3><p>Enter a name, phone number and delivery address. The checkout is simulated; no payment is collected.</p></article>
+  <article class="guide-card"><b>04 / Follow up</b><h3>Review your orders</h3><p>See your order history and use the demo status control to explore the order progress states.</p></article>
+  <article class="guide-card"><b>05 / Make it yours</b><h3>Profile and settings</h3><p>Save your details, switch light/dark appearance, and reset local demo data.</p></article>
+  <article class="guide-card"><b>06 / Accessible by design</b><h3>Use your preferred controls</h3><p>All important actions have visible buttons and keyboard alternatives. Use Tab, Enter, Space and Escape. Swipe is never the only way to act.</p></article>
+ </div>
+ <div class="notice"><b>Prototype notice</b><p>CRAVE is a front-end assignment prototype. Menu items, ratings, delivery estimates, prices and order statuses are illustrative. Data stays in this browser on this device. There is no live restaurant connection, real payment, user authentication or driver tracking.</p></div>
+ <button class="primary-button" id="guide-back">Back to Discover ↗</button>
+</section>
+<footer><a class="logo" href="#discover" aria-label="CRAVE home"><img src="assets/crave-logo.svg" alt="CRAVE"></a><span>GOOD FOOD. GOOD MOOD. ALWAYS.</span><span>© CRAVE 2026 · DEMO</span></footer>
 </main>
 
 <div class="scrim" id="scrim"></div>
-<aside class="cart-drawer" id="cart-drawer"><div class="drawer-head"><div><span class="eyebrow">YOUR SELECTION</span><h2>The <em>bag.</em></h2></div><button class="close-btn" id="cart-close">×</button></div><div id="cart-items" class="cart-items"></div><div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><b id="subtotal">₦0</b></div><div class="delivery-line"><span>Delivery estimate</span><span>₦1,000</span></div><div class="subtotal total"><span>Total</span><b id="total">₦0</b></div><button class="checkout-btn" id="checkout-open">Continue to checkout ↗</button><small>Delivery fee is an illustrative demo amount.</small></div></aside>
+<aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-hidden="true">
+ <div class="drawer-head"><div><span class="eyebrow">YOUR SELECTION</span><h2 id="cart-title">The <em>bag.</em></h2></div><button class="close-btn" id="cart-close" aria-label="Close bag">×</button></div>
+ <div id="cart-items" class="cart-items"></div>
+ <div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><b id="subtotal">₦0</b></div><div class="delivery-line"><span>Demo delivery estimate</span><span>₦1,000</span></div><div class="subtotal total"><span>Total</span><b id="total">₦0</b></div><button class="checkout-btn" id="checkout-open">Continue to checkout ↗</button><small>Delivery fee is an illustrative demo amount.</small></div>
+</aside>
 
-<div class="modal-wrap" id="checkout-modal"><div class="modal"><button class="close-btn modal-close" data-close="checkout-modal">×</button><span class="eyebrow">ALMOST THERE</span><h2>Make it <em>yours.</em></h2><p class="modal-intro">Add delivery details to place this demo order.</p><form id="checkout-form"><label>Your name<input id="checkout-name" required placeholder="Full name"></label><label>Phone number<input id="checkout-phone" required placeholder="080..."></label><label>Delivery address<textarea id="checkout-address" required rows="2" placeholder="Street, area, city"></textarea></label><label>Payment method<select id="checkout-payment"><option>Pay on delivery</option><option>Bank transfer (demo)</option></select></label><div class="checkout-total"><span>Order total</span><b id="checkout-total">₦0</b></div><button class="checkout-btn" type="submit">Place demo order ↗</button></form><small class="safe-note">Demo only — no payment will be collected.</small></div></div>
-
-<div class="modal-wrap" id="account-modal"><div class="modal"><button class="close-btn modal-close" data-close="account-modal">×</button><span class="eyebrow">YOUR CRAVE ACCOUNT</span><h2>Hey, <em>you.</em></h2><p class="modal-intro">Keep your details ready for your next order.</p><form id="account-form"><label>Your name<input id="account-name" placeholder="Full name" required></label><label>Email address<input id="account-email" type="email" placeholder="you@example.com" required></label><label>Default delivery address<textarea id="account-address" rows="2" placeholder="Your address"></textarea></label><button class="checkout-btn" type="submit">Save details ↗</button></form><small class="safe-note">Details are saved on this device only.</small></div></div>
-<div class="toast" id="toast"></div>
+<div class="modal-wrap" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true"><div class="modal detail-modal"><button class="close-btn modal-close" data-close="detail-modal" aria-label="Close dish details">×</button><div id="detail-content"></div></div></div>
+<div class="modal-wrap" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-hidden="true"><div class="modal"><button class="close-btn modal-close" data-close="checkout-modal" aria-label="Close checkout">×</button><span class="eyebrow">ALMOST THERE</span><h2 id="checkout-title">Make it <em>yours.</em></h2><p class="modal-intro">Add delivery details to place this demo order.</p>
+<form id="checkout-form" novalidate><label>Your name<input id="checkout-name" autocomplete="name" required minlength="2" placeholder="Full name"></label><label>Phone number<input id="checkout-phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9+() -]{7,18}" placeholder="080..."></label><label>Delivery address<textarea id="checkout-address" autocomplete="street-address" required minlength="8" rows="2" placeholder="Street, area, city"></textarea></label><label>Payment method<select id="checkout-payment"><option>Pay on delivery (demo)</option><option>Bank transfer (demo only)</option></select></label><div class="checkout-total"><span>Order total</span><b id="checkout-total">₦0</b></div><p class="form-error" id="checkout-error" role="alert"></p><button class="checkout-btn" type="submit">Place demo order ↗</button></form><small class="safe-note">Demo only — no payment will be collected.</small></div></div>
+<div class="modal-wrap" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title" aria-hidden="true"><div class="modal"><button class="close-btn modal-close" data-close="account-modal" aria-label="Close profile">×</button><span class="eyebrow">YOUR CRAVE SPACE</span><h2 id="account-title">Hey, <em>you.</em></h2><p class="modal-intro">Your details and app preferences on this device.</p>
+<form id="account-form"><label>Your name<input id="account-name" autocomplete="name" required minlength="2" placeholder="Full name"></label><label>Email address<input id="account-email" type="email" autocomplete="email" placeholder="you@example.com"></label><label>Phone number<input id="account-phone" type="tel" autocomplete="tel" placeholder="080..."></label><label>Default delivery address<textarea id="account-address" autocomplete="street-address" rows="2" placeholder="Your address"></textarea></label><button class="checkout-btn" type="submit">Save profile ↗</button></form>
+<div class="settings-block"><h3>Appearance</h3><label class="theme-row" for="theme-toggle">Dark mode <input type="checkbox" id="theme-toggle"></label><button class="text-button" id="reset-data">Reset demo data</button></div><small class="safe-note">Details are saved locally on this device only.</small></div></div>
+<div class="modal-wrap" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-hidden="true"><div class="modal confirm-modal"><span class="eyebrow">PLEASE CONFIRM</span><h2 id="confirm-title">Are you sure?</h2><p id="confirm-message" class="modal-intro">This action cannot be undone.</p><div class="confirm-actions"><button class="secondary-button" id="confirm-cancel">Cancel</button><button class="danger-button" id="confirm-yes">Yes, continue</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="onboarding-wrap" id="onboarding" role="dialog" aria-modal="true" aria-labelledby="onboard-title" aria-hidden="true"><div class="onboarding-card"><button class="onboard-skip" id="onboard-skip">Skip</button><div class="onboard-art">✳</div><span class="eyebrow" id="onboard-step">WELCOME TO CRAVE / 01</span><h2 id="onboard-title">Good food.<br><em>Great mood.</em></h2><p id="onboard-copy">Discover dishes made to make your day. Let's find your next favourite.</p><div class="onboard-dots"><i class="active"></i><i></i><i></i></div><div class="onboard-actions"><button class="secondary-button" id="onboard-prev" disabled>Back</button><button class="primary-button" id="onboard-next">Next ↗</button></div></div></div>
 <script src="app.js"></script>
 </body></html>
