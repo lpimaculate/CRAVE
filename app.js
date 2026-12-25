@@ -7,7 +7,7 @@ const menu=[
 {id:6,name:"Chocolate Fudge Cake",category:"Desserts",price:5500,desc:"Rich chocolate layers with silky fudge frosting.",rating:"4.9",time:"15–20 min",tag:"SWEET TOOTH",img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&auto=format&fit=crop&q=85"}
 ];
 let cart=JSON.parse(localStorage.getItem("crave_cart")||"[]"),category="All",query="";
-const $=s=>document.querySelector(s),$=s=>Array.from(document.querySelectorAll(s)),naira=n=>"₦"+Number(n).toLocaleString("en-NG");
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),naira=n=>"₦"+Number(n).toLocaleString("en-NG");
 function toast(s){const t=$("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
 function renderMenu(){const items=menu.filter(x=>(category==="All"||x.category===category)&&(x.name+" "+x.desc+" "+x.category).toLowerCase().includes(query));$("#result-count").textContent=String(items.length).padStart(2,"0")+" MENU ITEMS";$("#food-grid").innerHTML=items.length?items.map(x=>`<article class="food-card"><div class="food-image"><img src="${x.img}" alt="${x.name}" loading="lazy"><span class="food-tag">${x.tag}</span><button class="add-food" data-add="${x.id}" aria-label="Add ${x.name}">+</button></div><div class="food-info"><div class="food-title-line"><h3>${x.name}</h3><span class="food-price">${naira(x.price)}</span></div><p>${x.desc}</p><div class="food-meta"><span>★ <b>${x.rating}</b></span><span>◷ ${x.time}</span></div></div></article>`).join(""):'<div class="empty">No dishes found. Try another search or category.</div>'}
 $("#food-grid").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;addToCart(+b.dataset.add)});
