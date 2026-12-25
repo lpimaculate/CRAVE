@@ -34,3 +34,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .modal-open{overflow:hidden}
 @media(max-width:600px){.food-actions{top:112px;right:11px}.coupon-row input{font-size:10px}.coupon-row button{padding:8px 9px}}
 @media(max-width:370px){.header .help-trigger{display:none}.header .logo img{width:66px}.main-nav{gap:4px}.nav-link{font-size:8px}.header-actions{gap:4px}.cart-button{padding:7px 5px;font-size:8px}.user-button{width:26px;height:26px;flex-basis:26px}.food-actions{top:92px;right:10px}.food-info h3{font-size:11px}.food-price{font-size:9px}}
+
+.refresh-menu{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 9px;font-size:9px;font-weight:700;white-space:nowrap}
+.refresh-menu:hover{border-color:var(--orange);color:var(--orange)}
+@media(max-width:600px){.refresh-menu{font-size:8px;padding:6px 7px}}
