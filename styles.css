@@ -38,3 +38,6 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .refresh-menu{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 9px;font-size:9px;font-weight:700;white-space:nowrap}
 .refresh-menu:hover{border-color:var(--orange);color:var(--orange)}
 @media(max-width:600px){.refresh-menu{font-size:8px;padding:6px 7px}}
+
+/* Keep the signed-in/signed-out account controls in sync with the hidden state. */
+#cloud-auth-form[hidden], #cloud-logout[hidden] { display: none !important; }
