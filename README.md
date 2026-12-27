@@ -41,12 +41,24 @@ No package installation or build command is required.
 - Reduced-motion preference support. Gestures are optional; visible buttons provide alternatives.
 
 ### Persistence
-- Bag, saved dishes, profile, orders, theme and onboarding completion use browser `localStorage`.
-- Data belongs to the current browser/device only. It is not shared across devices or accounts.
+- Bag, saved dishes, profile, orders, theme and onboarding completion are cached in browser `localStorage`.
+- Supabase email/password authentication is included. Signed-in users sync their CRAVE data to a private row in Supabase; Row Level Security restricts each account to its own row.
+- Visitors who are not signed in can still use the local demo. Their data remains on that browser/device.
 
 ## Demo data and important limitations
 
-This is not a live restaurant marketplace. Menu entries, prices, ratings, delivery fees and preparation estimates are illustrative. Food photos are loaded from Unsplash URLs and require an internet connection. Checkout does not charge a card, initiate a bank transfer, notify a restaurant, dispatch a rider or track a real delivery. Order status changes are manual demonstrations. There is no account authentication or shared server database. Do not use this prototype to collect real payment details or represent orders as fulfilled.
+This is not a live restaurant marketplace. Menu entries, prices, ratings, delivery fees and preparation estimates are illustrative. Food photos are loaded from Unsplash URLs and require an internet connection. Checkout does not charge a card, initiate a bank transfer, notify a restaurant, dispatch a rider or track a real delivery. Order status changes are manual demonstrations. Supabase sync stores each signed-in user's app data, but it does not make orders real restaurant orders. Do not use this prototype to collect real payment details or represent orders as fulfilled.
+
+## Configure Supabase
+
+1. Open the CRAVE Supabase project.
+2. Open **SQL Editor** and create a new query.
+3. Copy and run the complete contents of `supabase/schema.sql`.
+4. In **Authentication → Providers → Email**, keep Email enabled. For a classroom demo, you may disable email confirmation while testing; for a real service, keep confirmation enabled and configure the email provider.
+5. Open the deployed CRAVE website, choose **Profile**, then use **Cloud account** to create an account or sign in.
+6. Test with two separate accounts to confirm each user sees only their own saved data.
+
+The browser uses the Supabase project URL and publishable key in `supabase.js`. A publishable key is intended for public browser use; database safety comes from the SQL Row Level Security policies. Never put a Supabase secret/service-role key in this repository.
 
 ## Deploy with GitHub Pages
 
